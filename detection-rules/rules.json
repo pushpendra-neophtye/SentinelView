@@ -1,0 +1,16 @@
+{
+  "lookback_hours": 24,
+  "poll_seconds": 10,
+  "trusted_networks": ["10.0.0.0/8", "192.168.1.0/24", "127.0.0.0/8", "::1/128"],
+  "privileged_accounts": ["root", "admin", "administrator"],
+  "rules": {
+    "SV-001": {"name": "Brute-force indicator", "threshold": 5, "window_minutes": 5, "severity": "High"},
+    "SV-002": {"name": "Login from untrusted network", "severity": "Medium"},
+    "SV-003": {"name": "Privileged account login", "severity": "Low", "severity_if_untrusted": "High"},
+    "SV-004": {"name": "Success after repeated failures", "threshold": 3, "window_minutes": 10, "severity": "Critical"}
+  },
+  "posture_score": {
+    "points_per_alert": {"Critical": 25, "High": 10, "Medium": 5, "Low": 1},
+    "max_points_per_severity": {"Critical": 50, "High": 30, "Medium": 15, "Low": 5}
+  }
+}
